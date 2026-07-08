@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVTO STARS BOT</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#081320;
+color:#fff;
+}
+
+header{
+background:#0d6efd;
+padding:18px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+box-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+
+.container{
+padding:15px;
+}
+
+.card{
+background:#132235;
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 0 12px rgba(0,0,0,.3);
+}
+
+.card h2{
+margin-bottom:12px;
+}
+
+.price{
+padding:10px 0;
+font-size:18px;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+button{
+width:100%;
+margin-top:15px;
+padding:14px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:12px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#0b5ed7;
+}
+
+.admin{
+background:#132235;
+padding:18px;
+border-radius:15px;
+margin-top:20px;
+text-align:center;
+}
+
+a{
+color:#59a8ff;
+text-decoration:none;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+background:#1b314d;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.success{
+display:none;
+margin-top:15px;
+padding:12px;
+background:#198754;
+border-radius:10px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+⭐ AVTO STARS BOT
+</header>
+
+<div class="container">
+  <!-- ⭐ STARS BO'LIMI -->
+
+<div class="card">
+
+<h2>⭐ Telegram Stars</h2>
+
+<div class="price">50⭐ — 9 900 so'm</div>
+<div class="price">100⭐ — 19 900 so'm</div>
+<div class="price">250⭐ — 49 500 so'm</div>
+<div class="price">500⭐ — 99 000 so'm</div>
+<div class="price">1000⭐ — 198 000 so'm</div>
+
+<input
+type="text"
+id="username"
+placeholder="Telegram @username yoki ID">
+
+<select id="stars" style="width:100%;padding:14px;margin-top:12px;border:none;border-radius:10px;background:#1b314d;color:white;font-size:16px;">
+
+<option value="50⭐">50⭐</option>
+<option value="100⭐">100⭐</option>
+<option value="250⭐">250⭐</option>
+<option value="500⭐">500⭐</option>
+<option value="1000⭐">1000⭐</option>
+
+</select>
+
+<button onclick="buyStars()">
+⭐ Stars sotib olish
+</button>
+
+</div>
+<!-- 💎 PREMIUM BO'LIMI -->
+
+<div class="card">
+
+<h2>💎 Telegram Premium</h2>
+
+<div class="price">1 Oy — 46 000 so'm</div>
+<div class="price">3 Oy — 167 000 so'm</div>
+<div class="price">6 Oy — 210 000 so'm</div>
+<div class="price">12 Oy — 300 000 so'm</div>
+
+<select id="premium" style="width:100%;padding:14px;margin-top:12px;border:none;border-radius:10px;background:#1b314d;color:white;font-size:16px;">
+
+<option value="1 Oy">1 Oy</option>
+<option value="3 Oy">3 Oy</option>
+<option value="6 Oy">6 Oy</option>
+<option value="12 Oy">12 Oy</option>
+
+</select>
+
+<button onclick="buyPremium()">
+💎 Premium sotib olish
+</button>
+
+</div>
+
+<!-- 🎁 GIFT BO'LIMI -->
+
+<div class="card">
+
+<h2>🎁 Telegram Gift</h2>
+
+<p style="margin:12px 0;">
+Kerakli Gift nomini kiriting.
+</p>
+
+<input
+type="text"
+id="gift"
+placeholder="Masalan: Heart, Teddy, Rose">
+
+<button onclick="buyGift()">
+🎁 Gift buyurtma berish
+</button>
+
+</div>
+<!-- 👤 ADMIN BO'LIMI -->
+
+<div class="card">
+
+<h2>👤 Admin</h2>
+
+<p style="margin:10px 0;">
+Savollaringiz bo'lsa admin bilan bog'laning.
+</p>
+
+<button onclick="window.open('https://t.me/arzonku_stars','_blank')">
+📞 @arzonku_stars
+</button>
+
+</div>
+
+<!-- 📋 BUYURTMA TASDIQLASH -->
+
+<div class="card">
+
+<h2>📋 Buyurtma</h2>
+
+<p id="result">
+Hozircha buyurtma yo'q.
+</p>
+
+<div class="success" id="success">
+✅ Buyurtmangiz qabul qilindi!
+</div>
+
+</div>
+<script>
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+
+function buyStars(){
+let user=document.getElementById("username").value;
+let stars=document.getElementById("stars").value;
+
+if(user==""){
+alert("Username yoki ID kiriting!");
+return;
+}
+
+let text="⭐ STARS BUYURTMA\n\n👤 "+user+"\n📦 "+stars;
+
+document.getElementById("result").innerHTML=text;
+document.getElementById("success").style.display="block";
+
+Telegram.WebApp.sendData(text);
+}
+
+function buyPremium(){
+let user=document.getElementById("username").value;
+let premium=document.getElementById("premium").value;
+
+if(user==""){
+alert("Username yoki ID kiriting!");
+return;
+}
+
+let text="💎 PREMIUM BUYURTMA\n\n👤 "+user+"\n📦 "+premium;
+
+document.getElementById("result").innerHTML=text;
+document.getElementById("success").style.display="block";
+
+Telegram.WebApp.sendData(text);
+}
+
+function buy
+<script>
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+
+function buyStars(){
+let user=document.getElementById("username").value;
+let stars=document.getElementById("stars").value;
+
+if(user==""){
+alert("Username yoki ID kiriting!");
+return;
+}
+
+let text="⭐ STARS BUYURTMA\n\n👤 "+user+"\n📦 "+stars;
+
+document.getElementById("result").innerHTML=text;
+document.getElementById("success").style.display="block";
+
+Telegram.WebApp.sendData(text);
+}
+
+function buyPremium(){
+let user=document.getElementById("username").value;
+let premium=document.getElementById("premium").value;
+
+if(user==""){
+alert("Username yoki ID kiriting!");
+return;
+}
+
+let text="💎 PREMIUM BUYURTMA\n\n👤 "+user+"\n📦 "+premium;
+
+document.getElementById("result").innerHTML=text;
+document.getElementById("success").style.display="block";
+
+Telegram.WebApp.sendData(text);
+}
+
+function buyGift(){
+let gift=document.getElementById("gift").value;
+
+if(gift==""){
+alert("Gift nomini kiriting!");
+return;
+}
+
+let text="🎁 GIFT BUYURTMA\n\n🎁 "+gift;
+
+document.getElementById("result").innerHTML=text;
+document.getElementById("success").style.display="block";
+
+Telegram.WebApp.sendData(text);
+}
+</script>
+
+</body>
+</html>
